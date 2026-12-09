@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 6 - Product Management API</title>
+    <link rel="stylesheet" href="assignment6.css">
+</head>
+<body>
+    <main class="api-shell">
+        <header class="api-header">
+            <span class="badge">Assignment 6 • Fetch REST API</span>
+            <h1>Product Management System</h1>
+            <p class="subtitle">CRUD operations with <code>fetch()</code> and <code>async</code>/<code>await</code> using <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, and <code>DELETE</code>.</p>
+        </header>
+
+        <section class="card controls-card">
+            <div class="field-grid">
+                <div class="field">
+                    <label for="productId">Target Product ID (PUT / PATCH / DELETE)</label>
+                    <input type="number" id="productId" min="1" value="1">
+                </div>
+
+                <div class="field">
+                    <label for="productTitle">Title</label>
+                    <input type="text" id="productTitle" value="Wireless Headphones">
+                </div>
+
+                <div class="field">
+                    <label for="productPrice">Price (₹)</label>
+                    <input type="number" id="productPrice" min="1" value="1999">
+                </div>
+
+                <div class="field">
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory">
+                        <option value="electronics">electronics</option>
+                        <option value="jewelery">jewelery</option>
+                        <option value="men's clothing">men's clothing</option>
+                        <option value="women's clothing">women's clothing</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field full-width">
+                <label for="productDescription">Description (used for PUT full update)</label>
+                <input type="text" id="productDescription" value="High-fidelity wireless audio device">
+            </div>
+
+            <div class="actions">
+                <button id="getBtn" class="btn-action btn-get" type="button">GET Products</button>
+                <button id="postBtn" class="btn-action btn-post" type="button">POST Add Product</button>
+                <button id="putBtn" class="btn-action btn-put" type="button">PUT Update Product</button>
+                <button id="patchBtn" class="btn-action btn-patch" type="button">PATCH Update Price</button>
+                <button id="deleteBtn" class="btn-action btn-delete" type="button">DELETE Product</button>
+            </div>
+        </section>
+
+        <section class="card output-card" aria-live="polite">
+            <div class="card-title-row">
+                <h2 id="responseTitle">API Response</h2>
+                <span id="statusPill" class="status-pill idle">Idle</span>
+            </div>
+            <pre id="responseViewer" class="response-viewer">Click any HTTP method button above to send a request to fakestoreapi.com/products (also logged to the browser console).</pre>
+        </section>
+    </main>
+
+    <script src="assignment6.js"></script>
+</body>
+</html>
