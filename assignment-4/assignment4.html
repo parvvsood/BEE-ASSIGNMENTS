@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 4 - Online Movie Ticket Booking System</title>
+    <link rel="stylesheet" href="assignment4.css">
+</head>
+<body>
+    <main class="booking-shell">
+        <header class="booking-header">
+            <span class="badge">Assignment 4 • JavaScript Promises</span>
+            <h1>Online Movie Ticket Booking</h1>
+            <p class="subtitle">Asynchronous booking pipeline using <code>Promise</code>, <code>setTimeout</code>, <code>.then()</code> chaining, and <code>.catch()</code> error handling.</p>
+        </header>
+
+        <section class="card controls-card">
+            <div class="field-grid">
+                <div class="field">
+                    <label for="movieSelect">Select Movie</label>
+                    <select id="movieSelect">
+                        <option value="Interstellar (IMAX)">Interstellar (IMAX) — ₹450</option>
+                        <option value="Inception (Dolby Atmos)">Inception (Dolby Atmos) — ₹380</option>
+                        <option value="The Dark Knight">The Dark Knight — ₹350</option>
+                        <option value="Dune: Part Two">Dune: Part Two — ₹420</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="seatCount">Seats</label>
+                    <input type="number" id="seatCount" min="1" max="10" value="2">
+                </div>
+
+                <div class="field">
+                    <label for="availabilitySelect">Seat Availability Simulation</label>
+                    <select id="availabilitySelect">
+                        <option value="true">Seats Available (Resolve)</option>
+                        <option value="false">Sold Out (Reject)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="bookBtn" class="btn-primary" type="button">Start Booking Flow</button>
+                <button id="resetBtn" class="btn-secondary" type="button">Reset</button>
+            </div>
+        </section>
+
+        <section class="card pipeline-card">
+            <div class="card-title-row">
+                <h2>Booking Pipeline</h2>
+                <span id="statusPill" class="status-pill idle">Idle</span>
+            </div>
+            <ul id="pipelineLog" class="pipeline-log">
+                <li class="log-placeholder">Click "Start Booking Flow" or open the browser console to view the initial Promise run.</li>
+            </ul>
+        </section>
+
+        <section id="ticketCard" class="card ticket-card hidden" aria-live="polite">
+            <div class="ticket-top">
+                <span class="ticket-label">E-TICKET CONFIRMED</span>
+                <span id="ticketId" class="ticket-id"></span>
+            </div>
+            <h3 id="ticketMovie"></h3>
+            <p id="ticketMeta" class="ticket-meta"></p>
+        </section>
+    </main>
+
+    <script src="assignment4.js"></script>
+</body>
+</html>
