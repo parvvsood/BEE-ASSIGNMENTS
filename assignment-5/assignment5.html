@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 5 - Online Exam Result</title>
+    <link rel="stylesheet" href="assignment5.css">
+</head>
+<body>
+    <main class="exam-shell">
+        <header class="exam-header">
+            <span class="badge">Assignment 5 • Async / Await</span>
+            <h1>Online Exam Result</h1>
+            <p class="subtitle">Asynchronous result evaluation using <code>Promise</code>, <code>setTimeout</code>, <code>async</code>/<code>await</code>, and <code>try</code>/<code>catch</code>.</p>
+        </header>
+
+        <section class="card controls-card">
+            <div class="field-grid">
+                <div class="field">
+                    <label for="studentName">Student Name</label>
+                    <input type="text" id="studentName" value="Parv Sood" placeholder="Enter student name">
+                </div>
+
+                <div class="field">
+                    <label for="subjectSelect">Subject</label>
+                    <select id="subjectSelect">
+                        <option value="Backend Engineering (BEE)">Backend Engineering (BEE)</option>
+                        <option value="Data Structures & Algorithms">Data Structures &amp; Algorithms</option>
+                        <option value="Database Management Systems">Database Management Systems</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="simulationMode">Result Simulation</label>
+                    <select id="simulationMode">
+                        <option value="pass">Ready (85 / 100)</option>
+                        <option value="distinction">Distinction (94 / 100)</option>
+                        <option value="fail">Server Timeout / Not Published (Reject)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="checkBtn" class="btn-primary" type="button">Check Result</button>
+                <button id="resetBtn" class="btn-secondary" type="button">Reset</button>
+            </div>
+        </section>
+
+        <section class="card output-card" aria-live="polite">
+            <div class="card-title-row">
+                <h2>Result Status</h2>
+                <span id="statusPill" class="status-pill idle">Idle</span>
+            </div>
+
+            <p id="statusMessage" class="status-message">
+                Click "Check Result" to calculate your exam score.
+            </p>
+
+            <div id="scoreCard" class="score-card hidden">
+                <div class="score-meta">
+                    <span id="scoreStudent" class="score-student"></span>
+                    <span id="scoreSubject" class="score-subject"></span>
+                </div>
+                <div class="score-value-wrap">
+                    <span id="scoreMarks" class="score-marks"></span>
+                    <span id="scoreGrade" class="score-grade"></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assignment5.js"></script>
+</body>
+</html>
